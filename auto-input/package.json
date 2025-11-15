@@ -1,0 +1,102 @@
+{
+  "name": "auto-input",
+  "displayName": "auto-input",
+  "description": "自动切换中英文输入法",
+  "version": "0.0.1",
+  "icon": "icon/icon.png",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "keywords": [
+    "自动切换"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "repository": {
+    "url": "https://github.com/Auroraol/input"
+  },
+  "bugs": {
+    "url": "https://github.com/Auroraol/input/issues"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Auto Shift Input",
+      "properties": {
+        "autoShiftInput.chineseModeCode": {
+          "type": "number",
+          "default": 1025,
+          "description": "Set Chinese mode code. You can get the code by executing 'shiftIm.getImCode' when in Chinese mode. Default 1025"
+        },
+        "autoShiftInput.englishModeCode": {
+          "type": "number",
+          "default": 0,
+          "description": "Set English mode code. You can get the code by executing 'shiftIm.getImCode' when in English mode. Default 0"
+        },
+        "autoShiftInput.getParam": {
+          "type": "number",
+          "default": 1,
+          "description": "wParam: IMC_GETCONVERSIONMODE. Default 0x001 (1)"
+        },
+        "autoShiftInput.setParam": {
+          "type": "number",
+          "default": 2,
+          "description": "wParam: IMC_SETCONVERSIONMODE. Default 0x002 (2) Other 0x006 (6)"
+        },
+        "autoShiftInput.cursorColor": {
+          "type": "string",
+          "default": "",
+          "description": "Cursor color in Chinese mode. Default(undefined).you can write like: #00c4da"
+        },
+        "autoShiftInput.enableCursorColorHint": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable cursor color hint when switching input methods"
+        }
+      }
+    }
+  },
+  "extensionDependencies": [
+    "yfzhao.hscopes-booster"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^6.4.1",
+    "@typescript-eslint/parser": "^6.4.1",
+    "@vscode/test-electron": "^2.3.4",
+    "copy-webpack-plugin": "^11.0.0",
+    "eslint": "^8.47.0",
+    "glob": "^10.3.3",
+    "mocha": "^10.2.0",
+    "node-loader": "^2.0.0",
+    "ts-loader": "^9.4.4",
+    "typescript": "^5.1.6",
+    "vite": "^4.5.0",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "koffi": "^2.6.6"
+  }
+}
